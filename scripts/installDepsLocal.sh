@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 
-# このスクリプトの親ディレクトリに移動
 cd "$(dirname "$0")/.."
 
 mkdir -p deps
