@@ -1,0 +1,8 @@
+Package: symbol-catapult
+Version: 1.0.3.9-r1
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: ccHarvestasya <the.nemnesia@gmail.com>
+Description: Symbol blockchain node
+ A Symbol blockchain node packaged for Ubuntu.
