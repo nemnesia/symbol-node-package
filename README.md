@@ -1,176 +1,176 @@
 # Symbol Node Package
 
-Symbol Catapult サーバーをビルドして配布可能なパッケージを作成するためのプロジェクトです。
+A project for building Symbol Catapult server and creating distributable packages.
 
-## 概要
+## Overview
 
-このプロジェクトは、Symbol Catapult サーバーとその依存関係をビルドし、Debian パッケージとして配布するためのビルド環境を提供します。
+This project provides a build environment for building Symbol Catapult server and its dependencies, and distributing them as Debian packages.
 
-## プロジェクト構造
+## Project Structure
 
 ```
 symbol-node-package/
-├── _symbol/              # Symbol リポジトリ（サブモジュール）
-├── deps/                 # ビルド済み依存関係
-├── build/                # ビルド出力ディレクトリ
-├── scripts/              # ビルドスクリプト
-├── symbol-deb/           # パッケージ構造
-└── symbol-catapult.deb   # 生成されたDebianパッケージ
+├── _symbol/              # Symbol repository (submodule)
+├── deps/                 # Built dependencies
+├── build/                # Build output directory
+├── scripts/              # Build scripts
+├── symbol-deb/           # Package structure
+└── symbol-catapult.deb   # Generated Debian package
 ```
 
-## 前提条件
+## Prerequisites
 
-- Ubuntu/Debian Linux 環境
-- CMake 3.28 以上
+- Ubuntu/Debian Linux environment
+- CMake 3.28 or higher
 - Ninja Build System
-- C++17 コンパイラ
+- C++17 compiler
 - patchelf
-- 必要な開発ツール
+- Required development tools
 
-## ビルド手順
+## Build Instructions
 
-### 1. リポジトリのクローン
+### 1. Clone the Repository
 
 ```bash
 git clone --recursive https://github.com/nemnesia/symbol-node-package.git
 cd symbol-node-package
 ```
 
-### 2. 依存関係のインストール
+### 2. Install Dependencies
 
 ```bash
 ./scripts/installDepsLocal.sh
 ```
 
-このスクリプトは以下の依存関係をローカルビルドします：
+This script locally builds the following dependencies:
 
 - Boost
 - OpenSSL
-- MongoDB C++ドライバー
+- MongoDB C++ driver
 - ZeroMQ
 - RocksDB
 - Google Test/Benchmark
 
-### 3. Catapult のビルド
+### 3. Build Catapult
 
 ```bash
 ./scripts/buildCatapult.sh
 ```
 
-### 4. パッケージの作成
+### 4. Create Package
 
 ```bash
-./scripts/moveCatapult.sh    # ファイルの配置とRPATH設定
-./scripts/makePackage.sh     # Debianパッケージの作成
+./scripts/moveCatapult.sh    # Place files and set RPATH
+./scripts/makePackage.sh     # Create Debian package
 ```
 
-## スクリプト詳細
+## Script Details
 
 ### `installDepsLocal.sh`
 
-- 全ての依存関係を`deps/`ディレクトリにビルド・インストール
-- 各依存関係のバージョンと設定を管理
+- Builds and installs all dependencies in the `deps/` directory
+- Manages versions and configurations for each dependency
 
 ### `buildCatapult.sh`
 
-- Symbol Catapult サーバーのビルド
-- 適切な CMake 設定で依存関係をリンク
-- Ninja を使用した高速ビルド
+- Builds Symbol Catapult server
+- Links dependencies with appropriate CMake configuration
+- Fast build using Ninja
 
 ### `moveCatapult.sh`
 
-- ビルド成果物の配置
-- 共有ライブラリの RPATH 設定
-- 依存関係の解決確認
+- Places build artifacts
+- Sets RPATH for shared libraries
+- Verifies dependency resolution
 
 ### `makePackage.sh`
 
-- Debian パッケージの作成
-- メタデータとコントロールファイルの設定
+- Creates Debian package
+- Sets metadata and control files
 
-## 成果物
+## Artifacts
 
-### バイナリファイル
+### Binary Files
 
-- `catapult.server` - メインサーバー
-- `catapult.broker` - ブローカーサービス
-- `catapult.recovery` - リカバリツール
-- その他のツール群
+- `catapult.server` - Main server
+- `catapult.broker` - Broker service
+- `catapult.recovery` - Recovery tool
+- Other tool suite
 
-### インストール先
+### Installation Location
 
 ```
 /usr/local/catapult/
-├── bin/          # 実行可能ファイル
-├── lib/          # Catapultライブラリ
-└── deps/         # 依存ライブラリ
+├── bin/          # Executable files
+├── lib/          # Catapult libraries
+└── deps/         # Dependency libraries
 ```
 
-## 使用方法
+## Usage
 
-### パッケージのインストール
+### Package Installation
 
 ```bash
 sudo dpkg -i symbol-catapult.deb
 ```
 
-### サーバーの起動
+### Server Startup
 
 ```bash
 /usr/local/catapult/bin/catapult.server
 ```
 
-### アドレス生成例
+### Address Generation Example
 
 ```bash
 /usr/local/catapult/bin/catapult.tools.addressgen -h
 ```
 
-## トラブルシューティング
+## Troubleshooting
 
-### 依存関係の確認
+### Dependency Verification
 
 ```bash
-# 依存関係の解決状況を確認
+# Check dependency resolution status
 ldd /usr/local/catapult/bin/catapult.server
 
-# RPATHの確認
+# Check RPATH
 patchelf --print-rpath /usr/local/catapult/bin/catapult.server
 ```
 
-### ログの確認
+### Log Verification
 
 ```bash
-# サーバーログの確認
+# Check server logs
 tail -f /var/log/catapult/catapult.log
 ```
 
-## 開発者向け情報
+## Developer Information
 
-### Symbol バージョン
+### Symbol Version
 
-- ブランチ: `client/catapult/v1.0.3.9`
-- コミット: 最新の安定版
+- Branch: `client/catapult/v1.0.3.9`
+- Commit: Latest stable version
 
-### ビルド設定
+### Build Configuration
 
-- リリースビルド（RelWithDebInfo）
-- テスト無効化
-- 最適化されたパフォーマンス設定
+- Release build (RelWithDebInfo)
+- Tests disabled
+- Optimized performance settings
 
-## ライセンス
+## License
 
-このプロジェクトは Symbol platform のライセンスに従います。
+This project follows the Symbol platform license.
 
-## 貢献
+## Contributing
 
-1. このリポジトリをフォーク
-2. フィーチャーブランチを作成
-3. 変更をコミット
-4. プルリクエストを送信
+1. Fork this repository
+2. Create a feature branch
+3. Commit your changes
+4. Submit a pull request
 
-## サポート
+## Support
 
 - Issue tracker: GitHub Issues
-- ドキュメント: [Symbol Developer Documentation](https://docs.symbol.dev/)
-- コミュニティ: [Symbol Discord](https://discord.gg/symbol)
+- Documentation: [Symbol Developer Documentation](https://docs.symbol.dev/)
+- Community: [Symbol Discord](https://discord.gg/symbol)
